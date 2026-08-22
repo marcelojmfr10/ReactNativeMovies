@@ -1,8 +1,9 @@
 import { Movie } from "@/infrastructure/interfaces/movie.interface";
 import React from "react";
-import { Text, useWindowDimensions, View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 
 import { Carousel } from "react-native-reanimated-carousel";
+import MoviePoster from "./MoviePoster";
 
 interface Props {
   movies: Movie[];
@@ -20,7 +21,9 @@ const MainSlideshow = ({ movies }: Props) => {
           justifyContent: "center",
           alignItems: "center",
         }}
-        renderItem={({ item }) => <Text>{item.title}</Text>}
+        renderItem={({ item }) => (
+          <MoviePoster id={item.id} poster={item.poster} />
+        )}
         defaultIndex={1}
       ></Carousel>
     </View>
